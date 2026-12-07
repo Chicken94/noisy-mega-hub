@@ -97,6 +97,7 @@ export default function Spiral({ clips }: { clips: Clip[] }) {
         el.style.opacity = op.toFixed(3);
         el.style.pointerEvents = op > 0.35 && front > 0 ? "auto" : "none";
         const v = el.querySelector("video");
+        if (v && v.readyState >= 2 && !el.classList.contains("ok")) el.classList.add("ok");   // catches videos that loaded before the page's script
         const want = op > 0.05 && front > -0.2;        // only decode videos you can see
         if (v && want && !playing[i]) { playing[i] = true; v.play().catch(() => {}); }
         else if (v && !want && playing[i] && i !== activeRef.current) { playing[i] = false; v.pause(); }
