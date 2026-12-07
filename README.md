@@ -4,7 +4,13 @@ Portfolio + private work dashboard for **noisystudio.com.au**.
 Built with Next.js. Hosted on Replit. Code changes are made with Claude and pushed here.
 
 ## Edit the site
-The home page is `app/page.tsx` (countdown to 1 Jan 2027) with styles in `app/globals.css`.
+The home page is `app/page.tsx`: a 3D spiral of client videos (`app/components/Spiral.tsx`) with the countdown to 1 Jan 2027 under it. Styles are in `app/globals.css`.
+
+### Home page videos
+The spiral reads the Google Sheet **Noisy website – spiral clips** (tab *Clips*): columns A–E are Show (Yes/No), Order, Title, Client, Google Drive link. Only rows marked Yes appear, in Order. Changes show on the site within 5 minutes, with no redeploy.
+- Share the sheet **and** each video as *Anyone with the link can view*.
+- Use MP4, 9:16, ideally under ~8 MB each.
+- If the sheet can't be reached, the site uses `content/spiral-clips.json` (a saved copy). Settings (speed, size) are at the top of `Spiral.tsx`; the sheet ID is in `lib/spiralClips.ts`.
 Portfolio content for later lives in `content/site.ts` (not published yet).
 
 ## Run on Replit
@@ -18,7 +24,7 @@ Portfolio content for later lives in `content/site.ts` (not published yet).
 Ask Claude for a change → Claude pushes to `main` → in Replit, pull the latest code (Git pane) and click **Redeploy**.
 
 ## Structure
-- `app/page.tsx` — home page (coming soon + countdown)
+- `app/page.tsx` — home page (video spiral + countdown)
 - `app/dashboard/` — private Mega Hub (password-protected by `proxy.ts`)
 - `app/api/health` — health check for monitoring
 

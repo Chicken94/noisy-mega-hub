@@ -1,36 +1,33 @@
-import Logo from "./components/Logo";
 import Countdown from "./components/Countdown";
+import Spiral from "./components/Spiral";
+import { getSpiralClips } from "../lib/spiralClips";
 
-export default function Home() {
+// Re-read the clips sheet at most every 5 minutes.
+export const revalidate = 300;
+
+export default async function Home() {
+  const clips = await getSpiralClips();
   return (
-    <div className="home">
-      <header className="top">
-        <a href="/" aria-label="Noisy Studio home"><Logo /></a>
-        <a href="https://www.instagram.com/noisycreativestudio" target="_blank" rel="noopener" aria-label="Noisy Studio on Instagram (@noisycreativestudio)" className="ig">
-          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <rect x="3" y="3" width="18" height="18" rx="5" />
-            <circle cx="12" cy="12" r="4.2" />
-            <circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none" />
-          </svg>
-        </a>
-      </header>
+    <div className="home2">
+      <Spiral clips={clips} />
 
-      <main className="center">
+      <section className="launch" aria-labelledby="launch-title">
         <div className="stack">
-          <h1 className="title">
-            <span className="wide">Coming</span>
-            <span className="narrow">soon</span>
-          </h1>
+          <h2 className="title" id="launch-title">
+            <span className="wide">New site</span>
+            <span className="narrow">coming soon</span>
+          </h2>
+          <p className="launch-sub">Until then, here&apos;s a taste of the work.</p>
           <div className="match">
-            <span className="ghost" aria-hidden="true">Coming</span>
+            <span className="ghost" aria-hidden="true">New site</span>
             <Countdown />
           </div>
+          <div className="launch-links">
+            <a className="main" href="mailto:Hello@noisystudio.com.au">Hello@noisystudio.com.au</a>
+            <a href="https://www.instagram.com/noisycreativestudio" target="_blank" rel="noopener">Instagram</a>
+          </div>
         </div>
-      </main>
-
-      <footer className="foot">
-        <a href="mailto:Hello@noisystudio.com.au">Hello@noisystudio.com.au</a>
-      </footer>
+      </section>
     </div>
   );
 }
